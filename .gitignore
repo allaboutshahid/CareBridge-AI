@@ -6,3 +6,4 @@ node_modules/
 .next/
 backend/uploads/
 *.db
+frontend/.env.local
