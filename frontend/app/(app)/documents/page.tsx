@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Trash2, Upload } from "lucide-react";
 import { Button, Card, Disclaimer, EmptyState, ErrorNote, Skeleton } from "@/components/ui";
+import { useToast } from "@/components/Toast";
 import { api } from "@/lib/api";
 import { fmtDate } from "@/lib/date";
 import { CATEGORIES, type DocumentItem } from "@/types";
@@ -10,6 +12,7 @@ import { CATEGORIES, type DocumentItem } from "@/types";
 const label = (v: string) => CATEGORIES.find(([k]) => k === v)?.[1] ?? v;
 
 export default function DocumentsPage() {
+  const toast = useToast();
   const [docs, setDocs] = useState<DocumentItem[] | null>(null);
   const [category, setCategory] = useState("lab_report");
   const [error, setError] = useState("");
@@ -31,8 +34,10 @@ export default function DocumentsPage() {
     form.append("file", file);
     form.append("category", category);
     try {
-      await api("/documents/upload", { method: "POST", body: form });
+      const doc = await api<DocumentItem>("/documents/upload", { method: "POST", body: form });
       if (fileRef.current) fileRef.current.value = "";
+      if (doc.status === "failed") toast(doc.status_note ?? "The file was saved but could not be read", "err");
+      else toast("Document uploaded and read");
       load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -73,12 +78,12 @@ export default function DocumentsPage() {
             <li key={d.id}>
               <Card className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{d.filename}</p>
+                  <Link href={`/documents/${d.id}`} className="block truncate font-medium text-teal-200 hover:underline">{d.filename}</Link>
                   <p className="text-sm text-slate-400">
                     {label(d.category)} · {fmtDate(d.created_at)} · {(d.size_bytes / 1024).toFixed(0)} KB
                   </p>
                 </div>
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs capitalize">{d.status}</span>
+                <span className={`rounded-full px-3 py-1 text-xs capitalize ${d.status === "failed" ? "bg-red-500/20 text-red-200" : "bg-white/10"}`} title={d.status_note ?? undefined}>{d.status}</span>
                 <Button variant="danger" onClick={() => remove(d)} aria-label={`Delete ${d.filename}`}><Trash2 size={16} /></Button>
               </Card>
             </li>

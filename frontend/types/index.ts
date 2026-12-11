@@ -8,7 +8,24 @@ export type DocumentItem = {
   category: string;
   status: string;
   doc_type: string | null;
+  status_note: string | null;
   created_at: string;
+};
+
+export type ExtractedRecord = {
+  id: string;
+  test_name: string;
+  value: string | null;
+  unit: string | null;
+  reference_range: string | null;
+  page: number | null;
+};
+
+export type DocumentDetail = DocumentItem & {
+  extracted_text: string | null;
+  pages: string[];
+  dates: string[];
+  records: ExtractedRecord[];
 };
 
 export type Appointment = {

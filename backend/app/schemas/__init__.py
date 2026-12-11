@@ -50,11 +50,24 @@ class DocumentOut(ORM):
     category: str
     status: str
     doc_type: str | None
+    status_note: str | None
     created_at: datetime
+
+
+class RecordOut(ORM):
+    id: uuid.UUID
+    test_name: str
+    value: str | None
+    unit: str | None
+    reference_range: str | None
+    page: int | None
 
 
 class DocumentDetail(DocumentOut):
     extracted_text: str | None
+    pages: list[str]
+    dates: list[str]
+    records: list[RecordOut]
 
 
 class AppointmentIn(BaseModel):

@@ -49,6 +49,7 @@ class MedicalDocument(_Base):
     category: Mapped[str] = mapped_column(String(40), default="other", index=True)
     status: Mapped[str] = mapped_column(String(20), default="uploaded")  # uploaded|processing|processed|failed
     doc_type: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    status_note: Mapped[str | None] = mapped_column(String(255), nullable=True)
     extracted_text: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
