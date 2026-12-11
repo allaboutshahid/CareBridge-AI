@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Trash2, Upload } from "lucide-react";
 import { Button, Card, Disclaimer, EmptyState, ErrorNote, Skeleton } from "@/components/ui";
 import { api } from "@/lib/api";
+import { fmtDate } from "@/lib/date";
 import { CATEGORIES, type DocumentItem } from "@/types";
 
 const label = (v: string) => CATEGORIES.find(([k]) => k === v)?.[1] ?? v;
@@ -74,7 +75,7 @@ export default function DocumentsPage() {
                 <div className="min-w-0">
                   <p className="truncate font-medium">{d.filename}</p>
                   <p className="text-sm text-slate-400">
-                    {label(d.category)} · {new Date(d.created_at).toLocaleDateString()} · {(d.size_bytes / 1024).toFixed(0)} KB
+                    {label(d.category)} · {fmtDate(d.created_at)} · {(d.size_bytes / 1024).toFixed(0)} KB
                   </p>
                 </div>
                 <span className="rounded-full bg-white/10 px-3 py-1 text-xs capitalize">{d.status}</span>

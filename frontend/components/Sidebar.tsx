@@ -9,11 +9,11 @@ import { useAuth } from "@/lib/auth";
 const ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, ready: true },
   { href: "/documents", label: "Documents", icon: FileText, ready: true },
-  { href: "/timeline", label: "Timeline", icon: Clock, ready: false },
-  { href: "/appointments", label: "Appointments", icon: CalendarDays, ready: false },
+  { href: "/timeline", label: "Timeline", icon: Clock, ready: true },
+  { href: "/appointments", label: "Appointments", icon: CalendarDays, ready: true },
   { href: "/visit-ready", label: "VisitReady AI", icon: Stethoscope, ready: false },
   { href: "/chat", label: "Document chat", icon: MessageSquare, ready: false },
-  { href: "/settings", label: "Settings", icon: Settings, ready: false },
+  { href: "/settings", label: "Settings", icon: Settings, ready: true },
 ];
 
 export function Sidebar() {

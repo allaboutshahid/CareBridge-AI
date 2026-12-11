@@ -73,3 +73,13 @@ def test_login_rate_limit(client):
     codes = [client.post("/api/auth/login", json={"email": "a@example.com", "password": "bad"}).status_code
              for _ in range(12)]
     assert codes[0] == 401 and codes[-1] == 429
+
+
+def test_change_password(client):
+    h = register(client)
+    wrong = client.put("/api/auth/password", headers=h, json={"current_password": "nope", "new_password": "NewStrong123"})
+    assert wrong.status_code == 400
+    ok = client.put("/api/auth/password", headers=h, json={"current_password": "StrongPass123", "new_password": "NewStrong123"})
+    assert ok.status_code == 204
+    assert client.post("/api/auth/login", json={"email": "a@example.com", "password": "StrongPass123"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "a@example.com", "password": "NewStrong123"}).status_code == 200

@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 import { CalendarDays, Clock, FileText, Upload } from "lucide-react";
 import { Card, Disclaimer, EmptyState, ErrorNote, Skeleton } from "@/components/ui";
 import { api } from "@/lib/api";
+import { fmtDate } from "@/lib/date";
 import { useAuth } from "@/lib/auth";
 import type { Appointment, DocumentItem, TimelineEvent } from "@/types";
 
-const fmt = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+const fmt = fmtDate;
 
 export default function Dashboard() {
   const { user } = useAuth();

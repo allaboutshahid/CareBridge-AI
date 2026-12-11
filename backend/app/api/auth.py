@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.core.security import create_token, hash_password, verify_password
 from app.models import USER_OWNED, EmergencyInformation, MedicalDocument, PatientProfile, User
-from app.schemas import LoginIn, RegisterIn, TokenOut, UserOut
+from app.schemas import LoginIn, PasswordChangeIn, RegisterIn, TokenOut, UserOut
 from app.utils.files import delete_stored_file
 from app.utils.ratelimit import rate_limit
 
@@ -39,6 +39,15 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)):
     return user
+
+
+@router.put("/password", status_code=204, dependencies=[Depends(rate_limit(10, 60))])
+def change_password(body: PasswordChangeIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if not verify_password(body.current_password, user.password_hash):
+        raise HTTPException(400, "Current password is incorrect")
+    user.password_hash = hash_password(body.new_password)
+    db.commit()
+    return Response(status_code=204)
 
 
 @router.delete("/me", status_code=204)
