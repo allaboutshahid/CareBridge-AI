@@ -26,3 +26,12 @@ cd backend && python -m pytest -q
 ```bash
 docker compose up --build
 ```
+
+## Run the frontend (needs Node.js 18+)
+```bash
+cd frontend
+copy .env.example .env.local      # Mac/Linux: cp .env.example .env.local
+npm install
+npm run dev
+```
+Open http://localhost:3000 (the backend must be running on port 8000).
