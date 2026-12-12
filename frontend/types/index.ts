@@ -54,3 +54,18 @@ export const CATEGORIES = [
   ["consultation_note", "Consultation note"],
   ["other", "Other"],
 ] as const;
+
+export type Source = { n: number; document_id: string; filename: string; page: number | null; excerpt: string };
+
+export type ChatResponse = { session_id: string; answer: string; sources: Source[]; is_demo: boolean; disclaimer: string };
+
+export type ExplainResponse = {
+  summary_id: string;
+  content: string;
+  is_demo: boolean;
+  values: { test_name: string; value: string | null; unit: string | null; reference_range: string | null; position: string }[];
+  terms: { term: string; meaning: string }[];
+  disclaimer: string;
+};
+
+export const LANGUAGES = [["en", "English"], ["hi", "Hindi"], ["as", "Assamese"]] as const;

@@ -13,6 +13,7 @@ from app.utils.ratelimit import reset_limits
 @pytest.fixture()
 def client(tmp_path):
     reset_limits()
+    settings.llm_api_key = ""
     settings.upload_dir = str(tmp_path / "uploads")
     engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     Base.metadata.create_all(engine)

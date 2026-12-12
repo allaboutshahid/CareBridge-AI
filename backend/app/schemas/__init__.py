@@ -145,3 +145,63 @@ class SharedSummaryOut(BaseModel):
     is_demo: bool
     expires_at: datetime
     disclaimer: str = "Educational/organizational summary only. Not medical advice."
+
+
+class ExplainIn(BaseModel):
+    document_id: uuid.UUID
+    language: Lang = "en"
+
+
+class ValueOut(BaseModel):
+    test_name: str
+    value: str | None
+    unit: str | None
+    reference_range: str | None
+    position: str
+
+
+class TermOut(BaseModel):
+    term: str
+    meaning: str
+
+
+class ExplainOut(BaseModel):
+    summary_id: uuid.UUID
+    content: str
+    is_demo: bool
+    values: list[ValueOut]
+    terms: list[TermOut]
+    disclaimer: str
+
+
+class ChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    session_id: uuid.UUID | None = None
+    document_ids: list[uuid.UUID] | None = None
+    language: Lang = "en"
+
+
+class SourceOut(BaseModel):
+    n: int
+    document_id: uuid.UUID
+    filename: str
+    page: int | None
+    excerpt: str
+
+
+class ChatOut(BaseModel):
+    session_id: uuid.UUID
+    answer: str
+    sources: list[SourceOut]
+    is_demo: bool
+    disclaimer: str
+
+
+class TranslateIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    target_language: Lang
+
+
+class TranslateOut(BaseModel):
+    text: str
+    is_demo: bool

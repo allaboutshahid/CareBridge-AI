@@ -4,4 +4,5 @@
 - **Part 3a: Frontend** - Landing page, login/register, dashboard, documents page.
 - **Part 3b: Frontend** - Appointments, timeline with filters, settings, emergency card, toasts, password change.
 - **Part 4: Document processing** - PDF text extraction per page, optional OCR for scans and images, structured values (test, value, unit, reference range), document detail page.
-- **Next:** AI report explainer and RAG chat, VisitReady AI, multilingual interface.
+- **Part 5: AI** - Report explainer, glossary, document chat with source citations, demo mode without an API key, real-model support, output safety checks, keyword retrieval.
+- **Next:** pgvector embeddings, VisitReady AI, multilingual interface.

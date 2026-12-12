@@ -12,7 +12,7 @@ const ITEMS = [
   { href: "/timeline", label: "Timeline", icon: Clock, ready: true },
   { href: "/appointments", label: "Appointments", icon: CalendarDays, ready: true },
   { href: "/visit-ready", label: "VisitReady AI", icon: Stethoscope, ready: false },
-  { href: "/chat", label: "Document chat", icon: MessageSquare, ready: false },
+  { href: "/chat", label: "Document chat", icon: MessageSquare, ready: true },
   { href: "/settings", label: "Settings", icon: Settings, ready: true },
 ];
 

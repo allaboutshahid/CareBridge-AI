@@ -8,7 +8,7 @@ import { Button, Card, Disclaimer, EmptyState, ErrorNote, Skeleton } from "@/com
 import { useToast } from "@/components/Toast";
 import { api, getToken } from "@/lib/api";
 import { fmtDate } from "@/lib/date";
-import { CATEGORIES, type DocumentDetail } from "@/types";
+import { CATEGORIES, LANGUAGES, type DocumentDetail, type ExplainResponse } from "@/types";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -18,6 +18,9 @@ export default function DocumentDetailPage() {
   const [doc, setDoc] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [lang, setLang] = useState("en");
+  const [explain, setExplain] = useState<ExplainResponse | null>(null);
+  const [explaining, setExplaining] = useState(false);
 
   const load = useCallback(() => {
     api<DocumentDetail>(`/documents/${id}`).then(setDoc).catch((e) => setError(e.message));
@@ -33,6 +36,17 @@ export default function DocumentDetailPage() {
       toast(err instanceof Error ? err.message : "Could not process", "err");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function explainReport() {
+    setExplaining(true);
+    try {
+      setExplain(await api<ExplainResponse>("/ai/explain-report", { method: "POST", json: { document_id: id, language: lang } }));
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not explain this report", "err");
+    } finally {
+      setExplaining(false);
     }
   }
 
@@ -86,6 +100,27 @@ export default function DocumentDetailPage() {
       </Card>
 
       <Card>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-semibold">Plain-language explanation</h2>
+          <div className="flex items-center gap-2">
+            <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Explanation language" className="!w-auto">
+              {LANGUAGES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+            <Button onClick={explainReport} disabled={explaining || doc.status !== "processed"}>{explaining ? "Explaining..." : "Explain this report"}</Button>
+          </div>
+        </div>
+        {!explain ? (
+          <p className="text-sm text-slate-400">Creates a simple summary using only what this document says. It never diagnoses or suggests treatment.</p>
+        ) : (
+          <div className="space-y-4">
+            {explain.is_demo && <span className="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-200">DEMO response</span>}
+            <pre className="whitespace-pre-wrap rounded-xl bg-navy-950 p-4 font-sans text-sm leading-relaxed text-slate-200">{explain.content}</pre>
+            <p className="text-xs text-slate-500">{explain.disclaimer}</p>
+          </div>
+        )}
+      </Card>
+
+      <Card>
         <h2 className="mb-3 font-semibold">Reported values</h2>
         {doc.records.length === 0 ? (
           <EmptyState title="No test values were found" hint="Values are only listed when the text clearly shows a name with a number and a unit or range." />
@@ -126,7 +161,6 @@ export default function DocumentDetailPage() {
         )}
       </Card>
 
-      <p className="text-sm text-slate-400">A plain-language explanation of this report arrives in a later part (AI explainer). Until then, only the text above is shown.</p>
       <Disclaimer />
     </div>
   );

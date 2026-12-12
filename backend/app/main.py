@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import appointments, auth, documents, profile, sharing, timeline
+from app.api import ai, appointments, auth, documents, profile, sharing, timeline
 from app.core.config import settings
 import app.models  # noqa: F401  (registers tables)
 
@@ -19,7 +19,7 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","
                    allow_methods=["*"], allow_headers=["*"])
 
 api = APIRouter(prefix="/api")
-for r in (auth.router, documents.router, appointments.router, timeline.router, profile.router, sharing.router):
+for r in (auth.router, ai.router, documents.router, appointments.router, timeline.router, profile.router, sharing.router):
     api.include_router(r)
 app.include_router(api)
 
