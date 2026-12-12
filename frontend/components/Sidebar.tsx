@@ -11,7 +11,7 @@ const ITEMS = [
   { href: "/documents", label: "Documents", icon: FileText, ready: true },
   { href: "/timeline", label: "Timeline", icon: Clock, ready: true },
   { href: "/appointments", label: "Appointments", icon: CalendarDays, ready: true },
-  { href: "/visit-ready", label: "VisitReady AI", icon: Stethoscope, ready: false },
+  { href: "/visit-ready", label: "VisitReady AI", icon: Stethoscope, ready: true },
   { href: "/chat", label: "Document chat", icon: MessageSquare, ready: true },
   { href: "/settings", label: "Settings", icon: Settings, ready: true },
 ];
@@ -22,7 +22,7 @@ export function Sidebar() {
   const { user, logout } = useAuth();
 
   return (
-    <aside className="flex w-full flex-col border-b border-white/10 bg-navy-950 p-4 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
+    <aside className="no-print flex w-full flex-col border-b border-white/10 bg-navy-950 p-4 md:min-h-screen md:w-64 md:border-b-0 md:border-r">
       <Link href="/dashboard" className="mb-6 px-2">
         <Logo />
       </Link>

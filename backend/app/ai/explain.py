@@ -29,7 +29,7 @@ def build_values(records) -> list[dict]:
 
 def demo_explanation(doc, values: list[dict], terms: list[tuple[str, str]], language: str) -> str:
     dates = find_dates(doc.extracted_text or "")
-    lines = ["DEMO response (no AI key is configured, so this is a simple rule-based summary).", ""]
+    lines = ["Simple rule-based summary (no AI key is configured).", ""]
     if language != "en":
         lines += ["Hindi and Assamese explanations need an AI key. Showing English for now.", ""]
     lines.append(f"Possible document type (a keyword-based guess): {doc.doc_type or 'not identified'}.")

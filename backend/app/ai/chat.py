@@ -97,7 +97,7 @@ def answer(db: Session, user: User, message: str, language: str, document_ids) -
         except llm.LLMError:
             pass  # fall through to the demo answer
 
-    lines = ["DEMO response (no AI key is configured, so I'm quoting your documents directly)."]
+    lines = ["No AI key is configured, so I'm quoting your documents directly."]
     if language != "en":
         lines.append("Hindi and Assamese answers need an AI key. Showing English for now.")
     if table:

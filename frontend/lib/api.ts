@@ -46,3 +46,19 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
+
+export const API_BASE = BASE;
+
+/** Fetch a file (such as a PDF) with the login token and return it as a Blob. */
+export async function apiBlob(path: string): Promise<Blob> {
+  const res = await fetch(`${BASE}/api${path}`, { headers: { Authorization: `Bearer ${getToken()}` } });
+  if (!res.ok) {
+    let message = "Download failed";
+    try {
+      const data = await res.json();
+      if (typeof data.detail === "string") message = data.detail;
+    } catch {}
+    throw new ApiError(message, res.status);
+  }
+  return res.blob();
+}

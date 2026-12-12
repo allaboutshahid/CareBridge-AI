@@ -69,3 +69,15 @@ export type ExplainResponse = {
 };
 
 export const LANGUAGES = [["en", "English"], ["hi", "Hindi"], ["as", "Assamese"]] as const;
+
+export type Summary = {
+  id: string;
+  kind: string;
+  content: string;
+  is_demo: boolean;
+  document_ids: string[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type ShareItem = { id: string; summary_id: string; token: string; expires_at: string; revoked: boolean };

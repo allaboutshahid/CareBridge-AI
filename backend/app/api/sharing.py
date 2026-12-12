@@ -8,8 +8,8 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user, owned_or_404
-from app.models import AISummary, SharingPermission, User
-from app.schemas import ShareIn, ShareOut, SharedSummaryOut
+from app.models import AISummary, PatientProfile, SharingPermission, User
+from app.schemas import ShareIn, ShareListItem, ShareOut, SharedSummaryOut
 
 router = APIRouter(prefix="/sharing", tags=["sharing"])
 
@@ -18,12 +18,21 @@ router = APIRouter(prefix="/sharing", tags=["sharing"])
 def create_share(body: ShareIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if not body.consent:
         raise HTTPException(400, "Explicit consent is required to share information")
+    profile = db.scalar(select(PatientProfile).where(PatientProfile.user_id == user.id))
+    if not (profile and profile.allow_sharing):
+        raise HTTPException(403, "Turn on sharing in Settings before creating a share link")
     owned_or_404(db, AISummary, body.summary_id, user)
     perm = SharingPermission(user_id=user.id, summary_id=body.summary_id, token=secrets.token_urlsafe(32),
                              expires_at=datetime.now(timezone.utc) + timedelta(hours=body.hours_valid))
     db.add(perm)
     db.commit()
     return perm
+
+
+@router.get("", response_model=list[ShareListItem])
+def list_shares(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return db.scalars(select(SharingPermission).where(SharingPermission.user_id == user.id)
+                      .order_by(SharingPermission.created_at.desc())).all()
 
 
 @router.get("/{token}", response_model=SharedSummaryOut)

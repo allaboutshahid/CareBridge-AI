@@ -19,7 +19,7 @@ def test_explain_report_demo_mode(client):
     r = client.post("/api/ai/explain-report", headers=h, json={"document_id": doc["id"]})
     assert r.status_code == 200
     body = r.json()
-    assert body["is_demo"] is True and body["content"].startswith("DEMO")
+    assert body["is_demo"] is True and "no AI key" in body["content"]
     assert "does not diagnose" in body["disclaimer"]
     hb = next(v for v in body["values"] if v["test_name"] == "Hemoglobin")
     assert hb["position"] == "within printed range"

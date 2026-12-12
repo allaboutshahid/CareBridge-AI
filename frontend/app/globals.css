@@ -5,3 +5,10 @@
 html { color-scheme: dark; }
 body { @apply bg-navy-950 text-slate-100 antialiased; }
 input, select { @apply w-full rounded-xl border border-white/10 bg-navy-800 px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300; }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  main { padding: 0 !important; }
+  .print-area, .print-area * { color: #000 !important; background: #fff !important; box-shadow: none !important; border-color: #ccc !important; }
+}

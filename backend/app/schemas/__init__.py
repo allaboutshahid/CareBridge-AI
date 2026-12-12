@@ -205,3 +205,30 @@ class TranslateIn(BaseModel):
 class TranslateOut(BaseModel):
     text: str
     is_demo: bool
+
+
+class VisitReadyIn(BaseModel):
+    document_ids: list[uuid.UUID] = Field(min_length=1, max_length=10)
+    language: Lang = "en"
+
+
+class SummaryOut(ORM):
+    id: uuid.UUID
+    kind: str
+    content: str
+    is_demo: bool
+    document_ids: list[str]
+    created_at: datetime
+    updated_at: datetime
+
+
+class SummaryUpdate(BaseModel):
+    content: str = Field(min_length=1, max_length=20000)
+
+
+class ShareListItem(ORM):
+    id: uuid.UUID
+    summary_id: uuid.UUID
+    token: str
+    expires_at: datetime
+    revoked: bool

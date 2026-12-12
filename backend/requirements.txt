@@ -13,3 +13,4 @@ pillow==11.0.0
 pytest==8.3.4
 httpx==0.28.1
 pytesseract==0.3.13
+reportlab==4.2.5
